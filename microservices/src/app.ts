@@ -16,14 +16,13 @@ const CatalogValidationErrorSchema = t.Object({
   error: t.Object({
     code: t.Literal("VALIDATION_ERROR"),
     message: t.Literal("available must be true or false"),
-    details: t.Array(
-      t.Object({
-        field: t.Literal("available"),
-        reason: t.Literal("invalid_value"),
-      }),
-    ),
+    details: t.Array(t.Object({
+      field: t.Literal("available"),
+      reason: t.Literal("invalid_value"),
+    })),
   }),
 });
+
 
 export const app = new Elysia()
   .get(
